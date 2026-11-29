@@ -18,7 +18,6 @@ import com.google.android.gms.maps.model.*
 import com.google.maps.android.compose.*
 import kotlin.math.*
 import android.graphics.*
-import com.productivity.wind.Imports.Utils.Browser.*
 
 
 @Suppress("UNCHECKED_CAST")
@@ -243,12 +242,6 @@ fun toHumanReadableAmountWritten(n: Int): Str {
     return Str(*parts.take(2).toTypedArray())
 }
 
-
-fun toWeb(x: Any?): WebView? = when (x) {
-    is WebView -> x
-    is WebController -> x.webView
-    else -> null
-}
 fun toUIStr(it: Any?): UIStr = when (it) {
     is UIStr -> it
     else -> UIStr(toStr(it))
