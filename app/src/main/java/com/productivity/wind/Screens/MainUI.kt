@@ -45,8 +45,6 @@ fun Main() {
 		top = { 
 			if (!searching) {
 				AppItem.Menu()
-				
-				Icon.Chill { goTo("Web") }
 
 				Icon.Reload{
 					//testBackgroundAudio()
