@@ -24,6 +24,11 @@ fun Any?.backgroundAudio() {
     val media = MediaNotification()
     var m: WebMedia? = null
 
+    /*
+    while(toWeb(this)?.open){
+        wait(5000)
+    }
+    */
     Each(5000){
         this.playingMedia {
             if (it != null && it != "null" && it != "") {
@@ -31,26 +36,14 @@ fun Any?.backgroundAudio() {
                 m = WebMedia(it)
 
                 m?.let {
-                    media.edit {
+                    media.audio(it.src)
+                    media.ui {
                         title = it.title
                         artist = it.artist
                         text = it.album
                         image = m.artwork.takeIf { it.isNotEmpty() }?.let { Uri.parse(it) }
                     }
                 }
-            }
-        }
-    }
-
-    scope.launch {
-        delay(2000)
-        Vlog("calling media")
-        m?.let {
-            media.edit {
-                title = it.title
-                artist = it.artist
-                text = it.album
-                image = m.artwork.takeIf { it.isNotEmpty() }?.let { Uri.parse(it) }
             }
         }
     }
