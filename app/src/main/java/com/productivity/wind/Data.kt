@@ -23,7 +23,6 @@ import com.google.maps.android.compose.*
 import android.content.Intent
 import androidx.navigation.NavGraphBuilder
 import com.productivity.wind.Screens.Settings.LogScreen.*
-import com.productivity.wind.Screens.Web.*
 import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.delay
 
@@ -224,17 +223,6 @@ fun NavGraphBuilder.ScreenNav() {
 		var x: Str = it.url("toDoId") ?: ""
 		ToDo(x) 
 	}
-
-    url("Web") { Web() }
-    url("WebKeywords") { WebKeywords() }
-	url("WebHome") { WebHome() }
-	url("WebWordConfigure/{WordId}") { 
-		var x: Str = it.url("WordId") ?: ""
-		WebWordConfigure(x) 
-	}
-	
-	url("filterExtraWeb") { filterExtraWeb() }
-    
 
     url("SettingsScreen") { SettingsScreen() }
     url("ExtensionsScreen") { ExtensionsScreen() }
