@@ -303,8 +303,7 @@ suspend fun BackgroundWork(notifi: LazyNotification){
 	var lastUsed = LastUsedApp()
 
 	if (
-		!Permission.hasAccessibility("com.teqtic.lockmeout") ||
-		lastUsed == "com.chess"
+		!Permission.hasAccessibility("com.teqtic.lockmeout")
 	   ) {
 		DeviceGray()
 	} else {
