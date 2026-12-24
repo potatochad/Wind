@@ -306,9 +306,9 @@ suspend fun BackgroundWork(notifi: LazyNotification){
 		!Permission.hasAccessibility("com.teqtic.lockmeout") ||
 			lastUsed == "apps.feather.browser"
 	   ) {
-		//DeviceGray()
+		DeviceGray()
 	} else {
-		//DeviceGray(no)
+		DeviceGray(no)
 	}
 	
 	notifi.text = "$lastUsed"
