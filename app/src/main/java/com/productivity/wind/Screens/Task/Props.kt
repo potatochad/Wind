@@ -47,8 +47,7 @@ fun TagsTodo() {
                         .clip(RoundedCornerShape(50))
                         .border(
                             2.dp,
-                            if (selected) Color(0xFFD6A52E)
-                            else Color.Gray,
+                            if (selected) gold else gray,
                             RoundedCornerShape(50)
                         )
                         .background(
@@ -60,34 +59,25 @@ fun TagsTodo() {
                 ) {
                     Text(
                         text = tag,
-                        color = if (selected) Color(0xFFFFD54F)
-                        else Color.White,
+                        color = if (selected) Color.White,
                         fontSize = 16.sp
                     )
 			}
             tags.forEachIndexed { index, tag ->
-                val selected = index == 0
-
                 Box(
                     Mod
                         .clip(RoundedCornerShape(50))
-                        .border(
-                            2.dp,
-                            if (selected) Color(0xFFD6A52E)
-                            else Color.Gray,
+                        .border(2.dp, lightGray,
                             RoundedCornerShape(50)
                         )
-                        .background(
-                            if (selected) Color(0xFF30291B)
-                            else Color.Transparent
+                        .background( cardColor
                         )
                         .space(24, 14),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = tag,
-                        color = if (selected) Color(0xFFFFD54F)
-                        else Color.White,
+                        color = if (selected) Color.White,
                         fontSize = 16.sp
                     )
                 }
