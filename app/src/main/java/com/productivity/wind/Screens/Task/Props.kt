@@ -24,7 +24,7 @@ import androidx.compose.foundation.*
 
 @Composable
 fun TagsTodo() {
-    val tags = list(
+    val tags = listOf(
         "Priority", "Notes", "Copy/Paste", "Work",
         "Personal", "Important", "Later", "Study", "Custom"
     )
