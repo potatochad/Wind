@@ -24,17 +24,13 @@ import androidx.compose.foundation.*
 
 @Composable
 fun TagsTodo() {
-    val tags = listOf(
+    val tags = list(
         "Reminder", "Priority", "Notes", "Copy/Paste", "Work",
         "Personal", "Important", "Later", "Study", "Custom"
     )
 
     Column {
-        Text(
-            text = "Tags",
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold
-        )
+        Text("Tags".size(22).bold())
 
 		move(16)
 
@@ -45,23 +41,14 @@ fun TagsTodo() {
 			Box(
                     Mod
                         .clip(RoundedCornerShape(50))
-                        .border(
-                            2.dp,
-                            if (selected) gold else gray,
+                        .border(2.dp, lightGray,
                             RoundedCornerShape(50)
                         )
-                        .background(
-                            if (selected) Color(0xFF30291B)
-                            else Color.Transparent
-                        )
+                        .cardColor()
                         .space(24, 14),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = tag,
-                        color = if (selected) Color.White,
-                        fontSize = 16.sp
-                    )
+                    Text(tag.white().size(16))
 			}
             tags.forEachIndexed { index, tag ->
                 Box(
@@ -70,26 +57,19 @@ fun TagsTodo() {
                         .border(2.dp, lightGray,
                             RoundedCornerShape(50)
                         )
-                        .background( cardColor
-                        )
+                        .cardColor()
                         .space(24, 14),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = tag,
-                        color = if (selected) Color.White,
-                        fontSize = 16.sp
-                    )
+                    Text(tag.white().size(16)
                 }
             }
         }
 
         move(12)
 
-        Text(
-            text = "* Golden tag significantly changes the todo.",
-            color = Color.Gray,
-            fontSize = 14.sp
+        Text("* Golden tag significantly changes the todo."
+			 .gray().size(14)
         )
     }
 }
