@@ -14,6 +14,67 @@ import com.productivity.wind.Imports.Utils.*
 import com.productivity.wind.Imports.UI_visible.*
 
 
+@Composable
+fun TagsTodo() {
+    val tags = listOf(
+        "Reminder", "Priority", "Notes", "Copy/Paste", "Work",
+        "Personal", "Important", "Later", "Study", "Custom"
+    )
+
+    Column {
+        Text(
+            text = "Tags",
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+		move(16)
+
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            tags.forEachIndexed { index, tag ->
+                val selected = index == 0
+
+                Box(
+                    Mod
+                        .clip(RoundedCornerShape(50))
+                        .border(
+                            2.dp,
+                            if (selected) Color(0xFFD6A52E)
+                            else Color.Gray,
+                            RoundedCornerShape(50)
+                        )
+                        .background(
+                            if (selected) Color(0xFF30291B)
+                            else Color.Transparent
+                        )
+                        .space(24, 14),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = tag,
+                        color = if (selected) Color(0xFFFFD54F)
+                        else Color.White,
+                        fontSize = 16.sp
+                    )
+                }
+            }
+        }
+
+        move(12)
+
+        Text(
+            text = "* Golden tag significantly changes the todo.",
+            color = Color.Gray,
+            fontSize = 14.sp
+        )
+    }
+}
+
+
+
 object TskProp {
 	
 	@Composable
