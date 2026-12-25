@@ -25,7 +25,7 @@ import androidx.compose.foundation.*
 @Composable
 fun TagsTodo() {
     val tags = list(
-        "Reminder", "Priority", "Notes", "Copy/Paste", "Work",
+        "Priority", "Notes", "Copy/Paste", "Work",
         "Personal", "Important", "Later", "Study", "Custom"
     )
 
@@ -41,14 +41,14 @@ fun TagsTodo() {
 			Box(
                     Mod
                         .clip(RoundedCornerShape(50))
-                        .border(2.dp, lightGray,
+                        .border(2.dp, Color(0xFFB8AA85),
                             RoundedCornerShape(50)
                         )
-                        .cardColor()
+                        .background(Color(0xFF9E916F))
                         .space(24, 14),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(tag.white().size(16))
+                    Text("Reminder".white().size(16))
 			}
             tags.forEachIndexed { index, tag ->
                 Box(
@@ -61,7 +61,7 @@ fun TagsTodo() {
                         .space(24, 14),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(tag.white().size(16)
+                    Text(tag.white().size(16))
                 }
             }
         }
