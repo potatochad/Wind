@@ -16,9 +16,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.*
 
 
 
@@ -42,6 +42,29 @@ fun TagsTodo() {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+			Box(
+                    Mod
+                        .clip(RoundedCornerShape(50))
+                        .border(
+                            2.dp,
+                            if (selected) Color(0xFFD6A52E)
+                            else Color.Gray,
+                            RoundedCornerShape(50)
+                        )
+                        .background(
+                            if (selected) Color(0xFF30291B)
+                            else Color.Transparent
+                        )
+                        .space(24, 14),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = tag,
+                        color = if (selected) Color(0xFFFFD54F)
+                        else Color.White,
+                        fontSize = 16.sp
+                    )
+			}
             tags.forEachIndexed { index, tag ->
                 val selected = index == 0
 
