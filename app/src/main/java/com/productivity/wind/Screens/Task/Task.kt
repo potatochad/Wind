@@ -476,6 +476,9 @@ fun ToDo(id: Str = "") {
 				schedule1 = it
 			}
 		}
+		RuleCard("Tags"){
+			TagsTodo()
+		}
 	  
 
     }
