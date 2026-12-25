@@ -45,10 +45,10 @@ fun TagsTodo() {
                             RoundedCornerShape(50)
                         )
                         .background(Color(0xFF9E916F))
-                        .space(24, 14),
+                        .space(12, 7),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("Reminder".white().size(16))
+                    Text("Reminder".white().size(14))
 			}
             tags.forEachIndexed { index, tag ->
                 Box(
@@ -58,10 +58,10 @@ fun TagsTodo() {
                             RoundedCornerShape(50)
                         )
                         .cardColor()
-                        .space(24, 14),
+                        .space(12, 7),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(tag.white().size(16))
+                    Text(tag.white().size(14))
                 }
             }
         }
@@ -69,7 +69,7 @@ fun TagsTodo() {
         move(12)
 
         Text("* Golden tag significantly changes the todo."
-			 .gray().size(14)
+			 .gray().size(12)
         )
     }
 }
