@@ -41,10 +41,10 @@ fun TagsTodo() {
 			Box(
                     Mod
                         .clip(RoundedCornerShape(50))
-                        .border(2.dp, Color(0xFFB8AA85),
+                        .border(2.dp, gold,
                             RoundedCornerShape(50)
                         )
-                        .background(Color(0xFF9E916F))
+                        .transparent()
                         .space(12, 7),
                     contentAlignment = Alignment.Center
                 ) {
