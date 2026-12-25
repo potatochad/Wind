@@ -25,13 +25,10 @@ import androidx.compose.foundation.*
 @Composable
 fun TagsTodo() {
     val tags = listOf(
-        "Priority", "Notes", "Copy/Paste", "Work",
-        "Personal", "Important", "Later", "Study", "Custom"
+        "Notes", "Copypaste", "Work", "Important", "Later"
     )
 
     Column {
-        Text("Tags".size(22).bold())
-
 		move(16)
 
         FlowRow(
@@ -41,27 +38,27 @@ fun TagsTodo() {
 			Box(
                     Mod
                         .clip(RoundedCornerShape(50))
-                        .border(2.dp, gold,
+                        .border(1.dp, gold,
                             RoundedCornerShape(50)
                         )
                         .transparent()
-                        .space(12, 7),
+                        .space(6, 3),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("Reminder".white().size(14))
+                    Text("Reminder".white().size(12))
 			}
             tags.forEachIndexed { index, tag ->
                 Box(
                     Mod
                         .clip(RoundedCornerShape(50))
-                        .border(2.dp, lightGray,
+                        .border(1.dp, lightGray,
                             RoundedCornerShape(50)
                         )
                         .cardColor()
-                        .space(12, 7),
+                        .space(6, 3),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(tag.white().size(14))
+                    Text(tag.white().size(12))
                 }
             }
         }
@@ -69,7 +66,7 @@ fun TagsTodo() {
         move(12)
 
         Text("* Golden tag significantly changes the todo."
-			 .gray().size(12)
+			 .gray().size(11)
         )
     }
 }
