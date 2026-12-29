@@ -283,10 +283,10 @@ fun PhotoToPdfCard() {
     }
 
     Card(
-        modifier = Modifier.fillMaxWidth()
+        modifier = Mod.maxW()
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Mod.space(16),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text("Photo to PDF")
