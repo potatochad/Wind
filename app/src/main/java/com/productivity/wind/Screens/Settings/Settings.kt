@@ -271,6 +271,8 @@ fun SettingsOtherScreen() = LazyScreen("Settings") {
 
 
 
+
+
 @Composable
 fun PhotoToPdfCard() {
     val context = LocalContext.current
@@ -302,14 +304,20 @@ fun PhotoToPdfCard() {
 
                 Button(
                     onClick = {
+                        var pdf: PdfDocument? = null
+                        var bitmap: Bitmap? = null
+
                         try {
-                            val bitmap = if (Build.VERSION.SDK_INT >= 28) {
+                            bitmap = if (Build.VERSION.SDK_INT >= 28) {
                                 ImageDecoder.decodeBitmap(
                                     ImageDecoder.createSource(
                                         context.contentResolver,
                                         uri
                                     )
-                                )
+                                ) { decoder, _, _ ->
+                                    decoder.allocator =
+                                        ImageDecoder.ALLOCATOR_SOFTWARE
+                                }
                             } else {
                                 @Suppress("DEPRECATION")
                                 MediaStore.Images.Media.getBitmap(
@@ -318,7 +326,8 @@ fun PhotoToPdfCard() {
                                 )
                             }
 
-                            val pdf = PdfDocument()
+                            pdf = PdfDocument()
+
                             val pageInfo = PdfDocument.PageInfo.Builder(
                                 bitmap.width,
                                 bitmap.height,
@@ -326,12 +335,14 @@ fun PhotoToPdfCard() {
                             ).create()
 
                             val page = pdf.startPage(pageInfo)
+
                             page.canvas.drawBitmap(
                                 bitmap,
                                 0f,
                                 0f,
                                 null
                             )
+
                             pdf.finishPage(page)
 
                             val values = ContentValues().apply {
@@ -354,15 +365,14 @@ fun PhotoToPdfCard() {
                                 values
                             )
 
-                            outputUri?.let {
-                                context.contentResolver.openOutputStream(it)
-                                    ?.use { stream ->
-                                        pdf.writeTo(stream)
-                                    }
+                            checkNotNull(outputUri) {
+                                "Could not create PDF file"
                             }
 
-                            pdf.close()
-                            bitmap.recycle()
+                            context.contentResolver.openOutputStream(outputUri)
+                                ?.use { stream ->
+                                    pdf.writeTo(stream)
+                                } ?: error("Could not open PDF output")
 
                             Toast.makeText(
                                 context,
@@ -376,6 +386,10 @@ fun PhotoToPdfCard() {
                                 "Failed: ${e.message}",
                                 Toast.LENGTH_LONG
                             ).show()
+
+                        } finally {
+                            bitmap?.recycle()
+                            pdf?.close()
                         }
                     }
                 ) {
@@ -385,4 +399,6 @@ fun PhotoToPdfCard() {
         }
     }
 }
+
+
 
