@@ -17,6 +17,19 @@ import androidx.compose.ui.unit.*
 import androidx.compose.foundation.lazy.*
 import com.productivity.wind.Imports.UI_visible.*
 
+import android.content.ContentValues
+import android.graphics.ImageDecoder
+import android.graphics.pdf.PdfDocument
+import android.net.Uri
+import android.os.Build
+import android.os.Environment
+import android.provider.MediaStore
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
+
+
 @Composable
 fun SettingsScreen() {
     LazyScreen("Settings") {
@@ -247,7 +260,126 @@ fun SettingsOtherScreen() = LazyScreen("Settings") {
 				showDeleteSure.it = yes
 			}
         )
+
+		PhotoToPdfCard() 
 }
 
 
+
+
+
+@Composable
+fun PhotoToPdfCard() {
+    val context = LocalContext.current
+    var imageUri by remember { mutableStateOf<Uri?>(null) }
+
+    val picker = rememberLauncherForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri ->
+        imageUri = uri
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text("Photo to PDF")
+
+            Button(
+                onClick = { picker.launch("image/*") }
+            ) {
+                Text("Upload photo")
+            }
+
+            imageUri?.let { uri ->
+                Text("Photo selected")
+
+                Button(
+                    onClick = {
+                        try {
+                            val bitmap = if (Build.VERSION.SDK_INT >= 28) {
+                                ImageDecoder.decodeBitmap(
+                                    ImageDecoder.createSource(
+                                        context.contentResolver,
+                                        uri
+                                    )
+                                )
+                            } else {
+                                @Suppress("DEPRECATION")
+                                MediaStore.Images.Media.getBitmap(
+                                    context.contentResolver,
+                                    uri
+                                )
+                            }
+
+                            val pdf = PdfDocument()
+                            val pageInfo = PdfDocument.PageInfo.Builder(
+                                bitmap.width,
+                                bitmap.height,
+                                1
+                            ).create()
+
+                            val page = pdf.startPage(pageInfo)
+                            page.canvas.drawBitmap(
+                                bitmap,
+                                0f,
+                                0f,
+                                null
+                            )
+                            pdf.finishPage(page)
+
+                            val values = ContentValues().apply {
+                                put(
+                                    MediaStore.Downloads.DISPLAY_NAME,
+                                    "Photo.pdf"
+                                )
+                                put(
+                                    MediaStore.Downloads.MIME_TYPE,
+                                    "application/pdf"
+                                )
+                                put(
+                                    MediaStore.Downloads.RELATIVE_PATH,
+                                    Environment.DIRECTORY_DOWNLOADS
+                                )
+                            }
+
+                            val outputUri = context.contentResolver.insert(
+                                MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                                values
+                            )
+
+                            outputUri?.let {
+                                context.contentResolver.openOutputStream(it)
+                                    ?.use { stream ->
+                                        pdf.writeTo(stream)
+                                    }
+                            }
+
+                            pdf.close()
+                            bitmap.recycle()
+
+                            Toast.makeText(
+                                context,
+                                "PDF downloaded!",
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                        } catch (e: Exception) {
+                            Toast.makeText(
+                                context,
+                                "Failed: ${e.message}",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    }
+                ) {
+                    Text("Download PDF")
+                }
+            }
+        }
+    }
+}
 
